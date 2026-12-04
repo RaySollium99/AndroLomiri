@@ -1,4 +1,4 @@
-package io.github.localdesktop;
+package net.sollium.androlomiri;
 
 import android.app.Activity;
 import android.content.Context;

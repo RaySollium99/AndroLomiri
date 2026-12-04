@@ -1,7 +1,7 @@
 use super::process::GuestProcess;
 use crate::{
     android::{
-        app::build::PolarBearBackend,
+        app::build::AndroLomiriBackend,
         backend::{
             wayland::{Compositor, TouchMode, WaylandBackend},
             webview::{ErrorVariant, WebviewBackend},
@@ -814,7 +814,7 @@ fn setup_lomiri_session(_: &SetupOptions) -> StageOutput {
     None
 }
 
-pub fn setup(android_app: AndroidApp) -> PolarBearBackend {
+pub fn setup(android_app: AndroidApp) -> AndroLomiriBackend {
     let (sender, receiver) = mpsc::channel();
     let progress = Arc::new(Mutex::new(0));
 
@@ -826,7 +826,7 @@ pub fn setup(android_app: AndroidApp) -> PolarBearBackend {
             .unwrap_or(());
     } else {
         log::info!("PRoot support check failed, showing Device Unsupported page");
-        return PolarBearBackend::WebView(WebviewBackend {
+        return AndroLomiriBackend::WebView(WebviewBackend {
             socket_port: 0,
             progress,
             error: ErrorVariant::Unsupported,
@@ -921,7 +921,7 @@ pub fn setup(android_app: AndroidApp) -> PolarBearBackend {
     };
 
     if fully_installed {
-        PolarBearBackend::Wayland(WaylandBackend {
+        AndroLomiriBackend::Wayland(WaylandBackend {
             compositor: Compositor::build().expect("Failed to build compositor"),
             graphic_renderer: None,
             clock: Clock::new(),
@@ -946,6 +946,6 @@ pub fn setup(android_app: AndroidApp) -> PolarBearBackend {
             android_app,
         })
     } else {
-        PolarBearBackend::WebView(WebviewBackend::build(receiver, progress))
+        AndroLomiriBackend::WebView(WebviewBackend::build(receiver, progress))
     }
 }

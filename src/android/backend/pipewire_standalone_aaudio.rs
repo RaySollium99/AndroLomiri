@@ -7,7 +7,7 @@
 //! The important distinction is that this is not a PipeWire/SPA plugin or
 //! module. It is a standalone client process, so the POC can avoid PipeWire's
 //! plugin ABI while still testing the end-to-end timing path. This is the only
-//! built-in audio backend; Local Desktop no longer starts or configures a
+//! built-in audio backend; AndroLomiri no longer starts or configures a
 //! separate legacy audio server.
 
 use std::ffi::CString;
@@ -53,7 +53,7 @@ macro_rules! pw_error {
 const PIPEWIRE_DAEMON_LIB: &str = "libpipewire_exec.so";
 const PIPEWIRE_PULSE_DAEMON_LIB: &str = "libpipewire_pulse_exec.so";
 const WIREPLUMBER_DAEMON_LIB: &str = "libwireplumber_exec.so";
-const AAUDIO_SINK_LIB: &str = "liblocaldesktop_pipewire_aaudio_sink.so";
+const AAUDIO_SINK_LIB: &str = "libandrolomiri_pipewire_aaudio_sink.so";
 const PIPEWIRE_SOCKET_NAME: &str = "pipewire-0";
 const PULSE_SOCKET_NAME: &str = "pulse/native";
 const MIN_PIPEWIRE_API_LEVEL: c_int = 30;
@@ -399,7 +399,7 @@ fn device_api_level() -> c_int {
 fn build_pipewire_env(data_dir: &Path, lib_dir: &Path) -> Result<PipewireAaudioEnv, String> {
     let runtime_dir = config::guest_root().to_path_buf().join("tmp");
     let config_dir = data_dir.join("pipewire-standalone-aaudio/config");
-    // Local Desktop's APK packagers extract top-level `.so` files from
+    // AndroLomiri's APK packagers extract top-level `.so` files from
     // `assets/libs/<abi>` into nativeLibraryDir. PipeWire modules can stay flat
     // there, but SPA factory names resolve through the normal subdirectory
     // layout below SPA_PLUGIN_DIR, for example support/libspa-support.
@@ -546,9 +546,9 @@ fn write_pipewire_config(config_dir: &Path, use_embedded_policy: bool) -> Result
     };
 
     let body = format!(
-        r#"# Local Desktop PipeWire standalone-client AAudio sink POC.
+        r#"# AndroLomiri PipeWire standalone-client AAudio sink POC.
 #
-# This config intentionally does not load a Local Desktop PipeWire/SPA plugin.
+# This config intentionally does not load a AndroLomiri PipeWire/SPA plugin.
 # Runtime shape:
 #   guest PipeWire clients -> exposed PipeWire socket -> Android-side PipeWire
 #   daemon -> standalone PipeWire client with an AAudio-backed Audio/Sink.
@@ -608,13 +608,13 @@ context.objects = [
         spa_libs_config()
     );
 
-    let path = config_dir.join("localdesktop-pipewire.conf");
+    let path = config_dir.join("androlomiri-pipewire.conf");
     fs::write(&path, body).map_err(|e| format!("write {}: {e}", path.display()))?;
 
     let client_config = format!(
-        r#"# Local Desktop PipeWire client config for the standalone AAudio sink.
+        r#"# AndroLomiri PipeWire client config for the standalone AAudio sink.
 context.properties = {{
-    application.name = localdesktop-pipewire-aaudio-sink
+    application.name = androlomiri-pipewire-aaudio-sink
 }}
 
 {}
@@ -640,7 +640,7 @@ fn write_pipewire_pulse_config(
 ) -> Result<PathBuf, String> {
     let pulse_socket = env.runtime_dir.join(PULSE_SOCKET_NAME);
     let body = format!(
-        r#"# Local Desktop PipeWire Pulse compatibility service.
+        r#"# AndroLomiri PipeWire Pulse compatibility service.
 #
 # This is not the PulseAudio daemon. It is PipeWire's PulseAudio-compatible
 # protocol front door for applications such as Firefox that still use libpulse.
@@ -680,7 +680,7 @@ pulse.rules = [ ]
         pulse_socket.display()
     );
 
-    let path = config_dir.join("localdesktop-pipewire-pulse.conf");
+    let path = config_dir.join("androlomiri-pipewire-pulse.conf");
     fs::write(&path, body).map_err(|e| format!("write {}: {e}", path.display()))?;
     Ok(path)
 }
@@ -736,7 +736,7 @@ fn spawn_aaudio_sink(binary: &Path, env: &PipewireAaudioEnv) -> Result<Child, St
     apply_pipewire_env(&mut command, env);
     command
         .arg("--node-name")
-        .arg("localdesktop-aaudio-sink")
+        .arg("androlomiri-aaudio-sink")
         .arg("--rate")
         .arg("48000")
         .arg("--channels")

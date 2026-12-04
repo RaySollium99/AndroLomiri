@@ -1,7 +1,7 @@
 //! Shares the clipboard (text and images) between Android and the Linux desktop.
 //!
 //! labwc is nested on our compositor through wlroots' Wayland backend, which doesn't pass the
-//! selection on to its parent, so the guest-side `localdesktop-clipboard` script (started from
+//! selection on to its parent, so the guest-side `androlomiri-clipboard` script (started from
 //! labwc's autostart) bridges it with `wl-clipboard`, through files in [`DIR`]:
 //!
 //! - Linux to Android: `wl-paste --watch` writes the MIME type to `out.mime`, the payload to
@@ -40,8 +40,8 @@ use std::{
 };
 use winit::platform::android::activity::AndroidApp;
 
-/// Shared with the guest, which sees it as `/tmp/localdesktop-clipboard`.
-const DIR: &str = "tmp/localdesktop-clipboard";
+/// Shared with the guest, which sees it as `/tmp/androlomiri-clipboard`.
+const DIR: &str = "tmp/androlomiri-clipboard";
 /// FIFO the guest reads with `wl-copy`: what was copied on Android.
 const INCOMING: &str = "in";
 /// MIME type for the next payload written to [`INCOMING`].
@@ -459,7 +459,7 @@ fn write_android_clipboard(env: &mut JNIEnv, android_app: &AndroidApp, item: &Cl
         if manager.is_null() {
             return Ok(());
         }
-        let label = env.new_string("Local Desktop")?;
+        let label = env.new_string("AndroLomiri")?;
         let clip = if item.is_image() {
             let resolver = env
                 .call_method(

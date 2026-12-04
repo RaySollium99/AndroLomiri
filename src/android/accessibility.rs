@@ -73,7 +73,7 @@ pub fn show_keyboard_shortcuts_prompt(env: &mut JNIEnv, android_app: &AndroidApp
             let loader = env
                 .call_method(&activity, "getClassLoader", "()Ljava/lang/ClassLoader;", &[])?
                 .l()?;
-            let name = env.new_string("io.github.localdesktop.KeyboardShortcutsPrompt")?;
+            let name = env.new_string("net.sollium.androlomiri.KeyboardShortcutsPrompt")?;
             let class = env
                 .call_method(
                     &loader,
@@ -172,7 +172,7 @@ pub fn inject_key(scancode: u32, state: ElementState, event_time_ms: u64) -> boo
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_KeyboardAccessibilityService_nativeSetServiceConnected(
+pub extern "system" fn Java_net_sollium_androlomiri_KeyboardAccessibilityService_nativeSetServiceConnected(
     _env: JNIEnv,
     _service: JObject,
     connected: jboolean,
@@ -181,7 +181,7 @@ pub extern "system" fn Java_io_github_localdesktop_KeyboardAccessibilityService_
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_KeyboardAccessibilityService_nativeOnKeyEvent(
+pub extern "system" fn Java_net_sollium_androlomiri_KeyboardAccessibilityService_nativeOnKeyEvent(
     _env: JNIEnv,
     _service: JObject,
     action: jint,

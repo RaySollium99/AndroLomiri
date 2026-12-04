@@ -94,8 +94,8 @@ struct Bridge {
 
 static BRIDGE: OnceLock<(Mutex<Bridge>, Condvar)> = OnceLock::new();
 
-/// The guest touches this when a text field takes focus (see `localdesktop-keyboard-relay`).
-const KEYBOARD_REQUEST: &str = "tmp/localdesktop-keyboard";
+/// The guest touches this when a text field takes focus (see `androlomiri-keyboard-relay`).
+const KEYBOARD_REQUEST: &str = "tmp/androlomiri-keyboard";
 
 fn bridge() -> &'static (Mutex<Bridge>, Condvar) {
     BRIDGE.get_or_init(Default::default)
@@ -171,7 +171,7 @@ fn call_java(env: &mut JNIEnv, android_app: &AndroidApp, method: &str) {
                 &[],
             )?
             .l()?;
-        let name = env.new_string("io.github.localdesktop.ExternalDisplay")?;
+        let name = env.new_string("net.sollium.androlomiri.ExternalDisplay")?;
         let class = env
             .call_method(
                 &loader,
@@ -214,7 +214,7 @@ pub fn stop(env: &mut JNIEnv, android_app: &AndroidApp) {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeSurfaceChanged(
+pub extern "system" fn Java_net_sollium_androlomiri_ExternalDisplay_nativeSurfaceChanged(
     env: JNIEnv,
     _class: JClass,
     surface: JObject,
@@ -242,7 +242,7 @@ pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeSurface
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeSurfaceDestroyed(
+pub extern "system" fn Java_net_sollium_androlomiri_ExternalDisplay_nativeSurfaceDestroyed(
     _env: JNIEnv,
     _class: JClass,
 ) {
@@ -261,7 +261,7 @@ pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeSurface
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeOnPointer(
+pub extern "system" fn Java_net_sollium_androlomiri_ExternalDisplay_nativeOnPointer(
     _env: JNIEnv,
     _class: JClass,
     x: jfloat,
@@ -284,7 +284,7 @@ pub extern "system" fn Java_io_github_localdesktop_ExternalDisplay_nativeOnPoint
 
 /// A mouse plugged into the phone, captured while it is a trackpad.
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_TrackpadControls_nativeOnMouse(
+pub extern "system" fn Java_net_sollium_androlomiri_TrackpadControls_nativeOnMouse(
     _env: JNIEnv,
     _class: JClass,
     dx: jfloat,
@@ -316,7 +316,7 @@ fn push_pointer_event(event: PointerEvent) {
 
 /// A key from the Android keyboard shown over the trackpad.
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_TrackpadControls_nativeOnKey(
+pub extern "system" fn Java_net_sollium_androlomiri_TrackpadControls_nativeOnKey(
     _env: JNIEnv,
     _class: JClass,
     down: jboolean,
@@ -335,7 +335,7 @@ pub extern "system" fn Java_io_github_localdesktop_TrackpadControls_nativeOnKey(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_io_github_localdesktop_PhoneKeyboard_nativeOnInset(
+pub extern "system" fn Java_net_sollium_androlomiri_PhoneKeyboard_nativeOnInset(
     _env: JNIEnv,
     _class: JClass,
     bottom: jint,

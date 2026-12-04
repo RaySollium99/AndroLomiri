@@ -1,8 +1,8 @@
-Generated from Termux aarch64 packages for the Local Desktop PipeWire standalone AAudio POC.
+Generated from Termux aarch64 packages for the AndroLomiri PipeWire standalone AAudio POC.
 Repository: https://termux.net
 PipeWire package: pipewire 1.4.9-1
 WirePlumber package: wireplumber 0.5.13
-Local Desktop sink build API: 30
+AndroLomiri sink build API: 30
 Reason for API 30: Termux PipeWire references Android libc symbols such as memfd_create.
 
 Primary files:
@@ -25,7 +25,7 @@ assets/libs/arm64-v8a/libpipewire_pulse_exec.so
 assets/libs/arm64-v8a/libspa-audioconvert.so
 assets/libs/arm64-v8a/libspa-audiomixer.so
 assets/libs/arm64-v8a/libspa-support.so
-assets/libs/arm64-v8a/liblocaldesktop_pipewire_aaudio_sink.so
+assets/libs/arm64-v8a/libandrolomiri_pipewire_aaudio_sink.so
 assets/libs/arm64-v8a/libwireplumber_exec.so
 assets/libs/arm64-v8a/libwireplumber-0.5.so
 assets/wireplumber-share.tar

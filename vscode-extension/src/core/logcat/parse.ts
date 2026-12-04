@@ -71,7 +71,7 @@ export function compileFilter(f: LogFilter): (e: LogEntry) => boolean {
 /** The tag android-activity uses for redirected stdout/stderr (panics, println!, proot guest stderr). */
 export const RUST_STDIO_TAG = "RustStdoutStderr";
 /** The Java accessibility keyboard service. */
-export const A11Y_TAG = "LocalDesktopA11y";
+export const A11Y_TAG = "AndroLomiriA11y";
 
 /**
  * Default Debug Console filter: stdout/stderr, warnings and errors. Debug builds log at Trace, so

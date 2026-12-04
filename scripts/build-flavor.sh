@@ -1,8 +1,9 @@
 #!/bin/bash
 # Build the AndroLomiri APK for one distro flavor (see flavors/).
 #   scripts/build-flavor.sh <trixie|forky|canary|resolute> [--release]
-# The APK lands in dist/AndroLomiri-<flavor>.apk. Flavors have different package names, so all
-# three can be installed on one device.
+# The APK lands in dist/AndroLomiri-<version>-<Flavor>.apk, with a -debug suffix unless --release.
+# The version comes from Cargo.toml. Flavors have different package names, so they can all be
+# installed on one device. To build every flavor, use scripts/build-all.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,6 +36,13 @@ tweak-tool/build.sh
 
 profile=debug
 for arg in "$@"; do [ "$arg" = --release ] && profile=release; done
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+name=AndroLomiri-$version-${flavor^}
+[ "$profile" = release ] || name=$name-debug
+
+# xbuild copies sources and libraries into the Gradle project but never removes old ones, so a
+# renamed class or library would linger. (The signing key lives outside src/ and is kept.)
+rm -rf "target/x/$profile/android/gradle/app/src"
 
 ANDROLOMIRI_FLAVOR=$flavor x build --platform android --arch arm64 --format apk "$@"
 
@@ -44,5 +52,5 @@ if [ "$profile" = release ]; then
 else
     apk=target/x/debug/android/gradle/app/build/outputs/apk/debug/app-debug.apk
 fi
-cp "$apk" "dist/AndroLomiri-$flavor.apk"
-echo "Built dist/AndroLomiri-$flavor.apk ($package)"
+cp "$apk" "dist/$name.apk"
+echo "Built dist/$name.apk ($package)"

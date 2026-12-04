@@ -37,7 +37,7 @@ The repository ships an MCP server with tools for the connected Android device. 
 
 Typical loop: `screenshot` → decide → `tap` / `type_text` / `press_key` → `screenshot` to confirm. For bugs: `app_start` (or `install_apk` first) → reproduce → `logcat since=launch level=W` → `crash_report`.
 
-Log tags: `RustStdoutStderr` (stdout/stderr, panics, guest output), `localdesktop::…` (Rust `log` crate, module path truncated to 23 characters), `LocalDesktopA11y` (keyboard service). Debug builds log at Trace.
+Log tags: `RustStdoutStderr` (stdout/stderr, panics, guest output), `androlomiri::…` (Rust `log` crate, module path truncated to 23 characters), `AndroLomiriA11y` (keyboard service). Debug builds log at Trace.
 
 The device is chosen in this order: the tool's `serial`, then `$ANDROID_SERIAL`, then the device selected in the editor (`.localdesktop/state.json`), then the only connected device. Everything under `.localdesktop/` is local scratch and gitignored.
 

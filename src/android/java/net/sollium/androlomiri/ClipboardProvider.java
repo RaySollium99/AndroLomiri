@@ -1,4 +1,4 @@
-package io.github.localdesktop;
+package net.sollium.androlomiri;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -20,7 +20,7 @@ import java.io.IOException;
  * whichever app pastes.
  */
 public final class ClipboardProvider extends ContentProvider {
-    private static final String DIR = "arch/tmp/localdesktop-clipboard";
+    private static final String DIR = "rootfs/tmp/androlomiri-clipboard";
     private static final String DATA_FILE = "out";
     private static final String MIME_FILE = "out.mime";
 

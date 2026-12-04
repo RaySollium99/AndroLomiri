@@ -25,7 +25,7 @@ android:
         - {}
         # "AndroLomiri Settings" in App info. Its own process, so it still opens while the
         # desktop is stuck, and can restart it.
-        - name: io.github.localdesktop.SettingsActivity
+        - name: net.sollium.androlomiri.SettingsActivity
           label: "AndroLomiri Settings"
           process: ":settings"
           theme: "@android:style/Theme.DeviceDefault.Settings"
@@ -36,7 +36,7 @@ android:
               categories:
                 - android.intent.category.DEFAULT
       services:
-        - name: io.github.localdesktop.KeyboardAccessibilityService
+        - name: net.sollium.androlomiri.KeyboardAccessibilityService
           permission: android.permission.BIND_ACCESSIBILITY_SERVICE
           label: "@string/keyboard_service_label"
           enabled: true
@@ -48,7 +48,7 @@ android:
             - name: android.accessibilityservice
               resource: "@xml/keyboard_accessibility_service"
       providers:
-        - name: io.github.localdesktop.ClipboardProvider
+        - name: net.sollium.androlomiri.ClipboardProvider
           authorities: net.sollium.androlomiri.clipboard
           exported: false
           grant_uri_permissions: true

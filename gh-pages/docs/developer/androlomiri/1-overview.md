@@ -21,7 +21,7 @@ The other pages in the developer manual were written for Local Desktop. Where th
 | Process type | `ArchProcess` | `GuestProcess` |
 | Crash reporting | Sentry | off (`SENTRY_DSN` is empty) |
 
-The Rust crate, the library (`liblocaldesktop.so`) and the Java package of the keyboard accessibility service keep their upstream names, which keeps merging from upstream manageable.
+The Rust crate is `androlomiri` (library `libandrolomiri.so`) and the Java package is `net.sollium.androlomiri`. Each flavor installs as `net.sollium.androlomiri.<flavor>`. Upstream still uses its own names, so expect to rename them in code merged from it, including JNI symbols (`Java_net_sollium_androlomiri_…`).
 
 ## Merging from upstream
 
@@ -52,7 +52,7 @@ The clipboard provider's authority must be `<package>.clipboard`, or two flavors
 | `patches/guest-shim/` | `LD_PRELOAD` shim for Lomiri |
 | `patches/build-mesa/` | Turnip and Zink build |
 | `tweak-tool/` | Lomiri Tweak Tool |
-| `scripts/` | `build-flavor.sh`, `make-icons.py`, `check-turnip.sh` |
+| `scripts/` | `build-flavor.sh`, `build-all.sh`, `make-icons.py`, `check-turnip.sh` |
 
 ## Flavors
 
@@ -73,7 +73,8 @@ Rootfs archives are served from `https://androlomiri.sollium.net/rootfs/`. `root
 
 ```bash
 cargo install --path patches/xbuild/xbuild --force
-ANDROID_HOME=$HOME/Android/Sdk scripts/build-flavor.sh <resolute|trixie|canary> [--release]
+ANDROID_HOME=$HOME/Android/Sdk scripts/build-flavor.sh <resolute|trixie|forky|canary> [--release]
+ANDROID_HOME=$HOME/Android/Sdk scripts/build-all.sh [--release]   # every flavor
 ```
 
 The script:
@@ -81,7 +82,7 @@ The script:
 1. Splits the flavor's `icon_source` into adaptive-icon layers (`scripts/make-icons.py`, needs Pillow and NumPy).
 2. Renders `manifest.template.yaml` into `manifest.yaml`, and restores the previous file on exit. Permanent manifest changes go in the **template**.
 3. Packs the Tweak Tool into `assets/lomiri-tweak-tool.tar.xz`.
-4. Runs `x build` and copies the APK to `dist/AndroLomiri-<flavor>.apk`.
+4. Runs `x build` and copies the APK to `dist/AndroLomiri-<version>-<Flavor>.apk` (`-debug.apk` without `--release`), with the version from `Cargo.toml`.
 
 Two assets are prebuilt and committed, and are **not** rebuilt by that script:
 

@@ -1,4 +1,4 @@
-package io.github.localdesktop;
+package net.sollium.androlomiri;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
@@ -7,10 +7,10 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 
 public class KeyboardAccessibilityService extends AccessibilityService {
-    private static final String TAG = "LocalDesktopA11y";
+    private static final String TAG = "AndroLomiriA11y";
 
     static {
-        System.loadLibrary("localdesktop");
+        System.loadLibrary("androlomiri");
     }
 
     @Override

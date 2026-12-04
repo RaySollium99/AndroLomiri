@@ -4,7 +4,7 @@ title: Testing and troubleshooting
 
 ## The development loop
 
-Build with `scripts/build-flavor.sh`, then `adb install -r dist/AndroLomiri-<flavor>.apk`.
+Build with `scripts/build-flavor.sh` (or `build-all.sh`), then `adb install -r dist/AndroLomiri-<version>-<Flavor>-debug.apk`.
 
 :::danger
 Never uninstall to get around an install error without a backup. It deletes the guest rootfs.

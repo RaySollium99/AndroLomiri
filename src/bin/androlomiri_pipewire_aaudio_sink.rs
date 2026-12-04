@@ -1,4 +1,4 @@
-//! Local Desktop PipeWire standalone-client AAudio proof-of-concept sink.
+//! AndroLomiri PipeWire standalone-client AAudio proof-of-concept sink.
 //!
 //! This is the native half of the standalone-client PipeWire/AAudio experiment:
 //! a normal PipeWire client process, not a PipeWire/SPA plugin. It registers an
@@ -7,17 +7,17 @@
 //! Android-only, and behind the `pipewire-sink` feature because it needs an
 //! Android PipeWire sysroot the normal APK build does not. Build it with
 //! `scripts/build-pipewire-aaudio-sink.sh`, which cross-compiles it and installs
-//! the result as `assets/libs/arm64-v8a/liblocaldesktop_pipewire_aaudio_sink.so`.
+//! the result as `assets/libs/arm64-v8a/libandrolomiri_pipewire_aaudio_sink.so`.
 //! `src/android/backend/pipewire_standalone_aaudio.rs` supervises it at runtime.
 //!
 //! The ring buffer and argument parsing below build on any host, so
-//! `cargo test --features pipewire-sink --bin localdesktop_pipewire_aaudio_sink`
+//! `cargo test --features pipewire-sink --bin androlomiri_pipewire_aaudio_sink`
 //! covers them without an Android sysroot.
 
 use std::cell::UnsafeCell;
 use std::sync::atomic::{AtomicBool, AtomicPtr, AtomicU32, AtomicU64, Ordering};
 
-const DEFAULT_NODE_NAME: &str = "localdesktop-aaudio-sink";
+const DEFAULT_NODE_NAME: &str = "androlomiri-aaudio-sink";
 const DEFAULT_RATE: u32 = 48000;
 const DEFAULT_CHANNELS: u32 = 2;
 const DEFAULT_BUFFER_MS: u32 = 120;
@@ -156,7 +156,7 @@ enum Parsed {
 
 fn usage() {
     eprintln!(
-        "Usage: localdesktop-pipewire-aaudio-sink [--node-name NAME] [--rate HZ] [--channels N] [--buffer-ms MS]"
+        "Usage: androlomiri-pipewire-aaudio-sink [--node-name NAME] [--rate HZ] [--channels N] [--buffer-ms MS]"
     );
 }
 
@@ -640,7 +640,7 @@ mod android {
         let props = pw::properties::properties! {
             *pw::keys::MEDIA_CLASS => "Audio/Sink",
             *pw::keys::NODE_NAME => node_name,
-            *pw::keys::NODE_DESCRIPTION => "Local Desktop AAudio Output",
+            *pw::keys::NODE_DESCRIPTION => "AndroLomiri AAudio Output",
             *pw::keys::NODE_DRIVER => "true",
             *pw::keys::NODE_SUSPEND_ON_IDLE => "false",
             *pw::keys::AUDIO_RATE => sink.rate.to_string(),

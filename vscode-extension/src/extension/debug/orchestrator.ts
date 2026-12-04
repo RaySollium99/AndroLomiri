@@ -279,7 +279,7 @@ export class DebugOrchestrator {
     this.onCleanup(async () => {
       if (this.child) await vscode.debug.stopDebugging(this.child);
     });
-    this.io.log("Native debugger attached. Breakpoints bind once liblocaldesktop.so is loaded.");
+    this.io.log("Native debugger attached. Breakpoints bind once libandrolomiri.so is loaded.");
   }
 
   private async checkAbi(serial: string, noDebug: boolean): Promise<"ok" | "noDebug"> {

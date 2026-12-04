@@ -245,8 +245,8 @@ jobs:
 
       - name: Rename APK
         run: |
-          mv target/x/release/android/gradle/app/build/outputs/apk/debug/app-debug.apk target/x/localdesktop-${{ steps.extract_version.outputs.version }}-debug.apk
-          mv target/x/release/android/gradle/app/build/outputs/apk/release/app-release.apk target/x/localdesktop-${{ steps.extract_version.outputs.version }}.apk
+          mv target/x/release/android/gradle/app/build/outputs/apk/debug/app-debug.apk target/x/androlomiri-${{ steps.extract_version.outputs.version }}-debug.apk
+          mv target/x/release/android/gradle/app/build/outputs/apk/release/app-release.apk target/x/androlomiri-${{ steps.extract_version.outputs.version }}.apk
 
       - name: Prepare APK artifacts
         id: apk_artifact
@@ -263,14 +263,14 @@ jobs:
             SAFE_REF="$FALLBACK_REF"
           fi
           SHORT_SHA="${HEAD_SHA:0:7}"
-          BASE="localdesktop-${VERSION}-${SAFE_REF}-${SHORT_SHA}"
+          BASE="androlomiri-${VERSION}-${SAFE_REF}-${SHORT_SHA}"
           ARTIFACT_PATH="target/x/${BASE}-release.apk"
-          cp "target/x/localdesktop-${VERSION}.apk" "$ARTIFACT_PATH"
+          cp "target/x/androlomiri-${VERSION}.apk" "$ARTIFACT_PATH"
           echo "base=${BASE}" >> "$GITHUB_OUTPUT"
           echo "path=${ARTIFACT_PATH}" >> "$GITHUB_OUTPUT"
           if [ "$INCLUDE_DEBUG" = "true" ]; then
             DEBUG_PATH="target/x/${BASE}-debug.apk"
-            cp "target/x/localdesktop-${VERSION}-debug.apk" "$DEBUG_PATH"
+            cp "target/x/androlomiri-${VERSION}-debug.apk" "$DEBUG_PATH"
             echo "debug_path=${DEBUG_PATH}" >> "$GITHUB_OUTPUT"
           fi
 
@@ -297,8 +297,8 @@ jobs:
       - name: Rename AAB
         if: github.ref_type == 'tag' || inputs.include_aab
         run: |
-          mv target/x/release/android/gradle/app/build/outputs/bundle/debug/app-debug.aab target/x/localdesktop-${{ steps.extract_version.outputs.version }}-debug.aab
-          mv target/x/release/android/gradle/app/build/outputs/bundle/release/app-release.aab target/x/localdesktop-${{ steps.extract_version.outputs.version }}.aab
+          mv target/x/release/android/gradle/app/build/outputs/bundle/debug/app-debug.aab target/x/androlomiri-${{ steps.extract_version.outputs.version }}-debug.aab
+          mv target/x/release/android/gradle/app/build/outputs/bundle/release/app-release.aab target/x/androlomiri-${{ steps.extract_version.outputs.version }}.aab
 
       - name: Prepare AAB artifact
         id: aab_artifact
@@ -308,7 +308,7 @@ jobs:
           VERSION: ${{ steps.extract_version.outputs.version }}
         run: |
           AAB_PATH="target/x/${BASE}-release.aab"
-          cp "target/x/localdesktop-${VERSION}.aab" "$AAB_PATH"
+          cp "target/x/androlomiri-${VERSION}.aab" "$AAB_PATH"
           echo "path=${AAB_PATH}" >> "$GITHUB_OUTPUT"
 
       - name: Upload AAB
@@ -324,11 +324,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.PAT }}
-          name: Local Desktop v${{ steps.extract_version.outputs.version }}
+          name: AndroLomiri v${{ steps.extract_version.outputs.version }}
           tag_name: v${{ steps.extract_version.outputs.version }}
           body_path: ${{ steps.release_notes.outputs.path }}
           files: |
-            target/x/localdesktop-${{ steps.extract_version.outputs.version }}.apk
-            target/x/localdesktop-${{ steps.extract_version.outputs.version }}-debug.apk
-            target/x/localdesktop-${{ steps.extract_version.outputs.version }}.aab
-            target/x/localdesktop-${{ steps.extract_version.outputs.version }}-debug.aab
+            target/x/androlomiri-${{ steps.extract_version.outputs.version }}.apk
+            target/x/androlomiri-${{ steps.extract_version.outputs.version }}-debug.apk
+            target/x/androlomiri-${{ steps.extract_version.outputs.version }}.aab
+            target/x/androlomiri-${{ steps.extract_version.outputs.version }}-debug.aab

@@ -114,6 +114,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "androlomiri"
+version = "1.0.0"
+dependencies = [
+ "android-sdkmanager-rs",
+ "android_logger",
+ "anyhow",
+ "byteorder",
+ "dunce",
+ "image",
+ "jni",
+ "khronos-egl",
+ "libloading",
+ "log 0.4.27",
+ "mockall",
+ "pathdiff",
+ "pem",
+ "pipewire",
+ "quick-xml 0.26.0",
+ "rasn",
+ "rasn-pkix",
+ "reqwest",
+ "roxmltree 0.16.0",
+ "rsa",
+ "sentry",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2",
+ "smithay",
+ "tar",
+ "tempfile",
+ "toml 0.8.22",
+ "tracing",
+ "wayland-protocols",
+ "websocket",
+ "winit",
+ "xz2",
+ "zip 0.6.6",
+]
+
+[[package]]
 name = "annotate-snippets"
 version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1579,47 +1620,6 @@ name = "litemap"
 version = "0.7.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4ee93343901ab17bd981295f2cf0026d4ad018c7c31ba84549a4ddbb47a45104"
-
-[[package]]
-name = "localdesktop"
-version = "3.4.1"
-dependencies = [
- "android-sdkmanager-rs",
- "android_logger",
- "anyhow",
- "byteorder",
- "dunce",
- "image",
- "jni",
- "khronos-egl",
- "libloading",
- "log 0.4.27",
- "mockall",
- "pathdiff",
- "pem",
- "pipewire",
- "quick-xml 0.26.0",
- "rasn",
- "rasn-pkix",
- "reqwest",
- "roxmltree 0.16.0",
- "rsa",
- "sentry",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2",
- "smithay",
- "tar",
- "tempfile",
- "toml 0.8.22",
- "tracing",
- "wayland-protocols",
- "websocket",
- "winit",
- "xz2",
- "zip 0.6.6",
-]
 
 [[package]]
 name = "log"

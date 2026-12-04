@@ -17,7 +17,7 @@ pub fn show_webview_popup(env: &mut JNIEnv, android_app: &AndroidApp, url: &str)
                 &[],
             )?
             .l()?;
-        let name = env.new_string("io.github.localdesktop.SetupWebView")?;
+        let name = env.new_string("net.sollium.androlomiri.SetupWebView")?;
         let class = env
             .call_method(
                 &loader,

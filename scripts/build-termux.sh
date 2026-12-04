@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# build-termux.sh — Build LocalDesktop APK from Termux on Android
+# build-termux.sh — Build AndroLomiri APK from Termux on Android
 #
 # Usage:
 #   bash scripts/build-termux.sh
@@ -13,7 +13,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ANDROID_HOME="${ANDROID_HOME:-$HOME/.cache/x/Android.sdk}"
 CARGO_BIN="$HOME/.cargo/bin"
 
-echo "==> LocalDesktop Termux build"
+echo "==> AndroLomiri Termux build"
 echo "    Repo:         $REPO_ROOT"
 echo "    ANDROID_HOME: $ANDROID_HOME"
 echo ""
@@ -83,7 +83,7 @@ echo "[5/5] Building APK..."
 cd "$REPO_ROOT"
 MALLOC_TAG_LEVEL=0 x build --release --platform android --arch arm64 --format apk
 
-APK="$REPO_ROOT/target/x/release/android/localdesktop.apk"
+APK="$REPO_ROOT/target/x/release/android/androlomiri.apk"
 if [ -f "$APK" ]; then
     echo ""
     echo "✅ Build successful!"

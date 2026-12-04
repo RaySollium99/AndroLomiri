@@ -1,7 +1,7 @@
 use crate::{
     android::{
         accessibility::{register_event_loop_proxy, AppUserEvent},
-        app::build::PolarBearApp,
+        app::build::AndroLomiriApp,
         external_display,
         utils::{
             application_context::ApplicationContext,
@@ -81,7 +81,7 @@ fn android_main(android_app: AndroidApp) {
     event_loop.set_control_flow(ControlFlow::Wait);
 
     // Phase 1: Setup
-    let mut app = PolarBearApp::build(android_app, event_loop.create_proxy());
+    let mut app = AndroLomiriApp::build(android_app, event_loop.create_proxy());
 
     // Phase 2: Run
     event_loop.run_app(&mut app).expect("Failed to run app");

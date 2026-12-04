@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use super::build::{PolarBearApp, PolarBearBackend};
+use super::build::{AndroLomiriApp, AndroLomiriBackend};
 use crate::android::{
     accessibility::{self, AppUserEvent},
     backend::{
@@ -65,11 +65,11 @@ fn configure_output(backend: &mut WaylandBackend) {
         .output
         .get_or_insert_with(|| {
             Output::new(
-                "Local Desktop Wayland Compositor".into(),
+                "AndroLomiri Wayland Compositor".into(),
                 PhysicalProperties {
                     size: physical_size_mm(size, ndk::density_dpi(&backend.android_app)),
                     subpixel: Subpixel::HorizontalRgb,
-                    make: "Local Desktop".into(),
+                    make: "AndroLomiri".into(),
                     model: config::VERSION.into(),
                 },
             )
@@ -147,14 +147,14 @@ fn configure_toplevel(surface: &ToplevelSurface, width: i32, height: i32) {
     surface.send_configure();
 }
 
-impl ApplicationHandler<AppUserEvent> for PolarBearApp {
+impl ApplicationHandler<AppUserEvent> for AndroLomiriApp {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         run_in_jvm(
             accessibility::show_keyboard_shortcuts_prompt,
             self.frontend.android_app.clone(),
         );
         match self.backend {
-            PolarBearBackend::WebView(ref mut backend) => {
+            AndroLomiriBackend::WebView(ref mut backend) => {
                 accessibility::set_runtime_active(false);
                 let url = match backend.error {
                     ErrorVariant::None => {
@@ -173,7 +173,7 @@ impl ApplicationHandler<AppUserEvent> for PolarBearApp {
                     android_app,
                 );
             }
-            PolarBearBackend::Wayland(ref mut backend) => {
+            AndroLomiriBackend::Wayland(ref mut backend) => {
                 if backend.graphic_renderer.is_none() {
                     match bind(event_loop) {
                         Ok(winit) => backend.graphic_renderer = Some(winit),
@@ -207,7 +207,7 @@ impl ApplicationHandler<AppUserEvent> for PolarBearApp {
     }
 
     fn user_event(&mut self, event_loop: &ActiveEventLoop, event: AppUserEvent) {
-        let PolarBearBackend::Wayland(backend) = &mut self.backend else {
+        let AndroLomiriBackend::Wayland(backend) = &mut self.backend else {
             accessibility::drain_pending_events();
             return;
         };
@@ -250,13 +250,13 @@ impl ApplicationHandler<AppUserEvent> for PolarBearApp {
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
-        if let PolarBearBackend::Wayland(backend) = &mut self.backend {
+        if let AndroLomiriBackend::Wayland(backend) = &mut self.backend {
             idle(backend, event_loop);
         }
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
-        if let PolarBearBackend::Wayland(backend) = &mut self.backend {
+        if let AndroLomiriBackend::Wayland(backend) = &mut self.backend {
             if backend.graphic_renderer.is_none() {
                 if matches!(event, WindowEvent::CloseRequested) {
                     event_loop.exit();
@@ -281,7 +281,7 @@ impl ApplicationHandler<AppUserEvent> for PolarBearApp {
         accessibility::set_runtime_active(false);
         event_loop.set_control_flow(ControlFlow::Wait);
 
-        if let PolarBearBackend::Wayland(backend) = &mut self.backend {
+        if let AndroLomiriBackend::Wayland(backend) = &mut self.backend {
             backend.key_counter = 0;
             backend.reset_touch_state();
             backend.pointer_pressed = false;

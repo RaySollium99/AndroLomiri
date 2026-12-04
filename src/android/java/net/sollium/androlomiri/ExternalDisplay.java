@@ -1,4 +1,4 @@
-package io.github.localdesktop;
+package net.sollium.androlomiri;
 
 import android.app.Activity;
 import android.app.Presentation;
@@ -24,7 +24,7 @@ import android.widget.Toast;
 /** Shows the desktop on an external monitor while the phone becomes a trackpad. */
 public final class ExternalDisplay {
     static {
-        System.loadLibrary("localdesktop");
+        System.loadLibrary("androlomiri");
     }
 
     private static Activity activity;

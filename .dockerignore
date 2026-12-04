@@ -7,7 +7,7 @@
 .gitignore
 Dockerfile
 LICENSE
-localdesktop.apk
+androlomiri.apk
 Makefile
 README.md
 target

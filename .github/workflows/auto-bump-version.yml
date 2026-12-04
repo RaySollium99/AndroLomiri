@@ -224,13 +224,13 @@ jobs:
           cargo_lock = Path('Cargo.lock')
           cargo_lock_text = cargo_lock.read_text(encoding='utf-8')
           cargo_lock_text, lock_replacements = re.subn(
-              r'(\[\[package\]\]\nname = "localdesktop"\nversion = ")\d+\.\d+\.\d+(")',
+              r'(\[\[package\]\]\nname = "androlomiri"\nversion = ")\d+\.\d+\.\d+(")',
               rf'\g<1>{expected_version}\2',
               cargo_lock_text,
               count=1,
           )
           if lock_replacements != 1:
-              raise SystemExit('Failed to update localdesktop package version in Cargo.lock')
+              raise SystemExit('Failed to update androlomiri package version in Cargo.lock')
           cargo_lock.write_text(cargo_lock_text, encoding='utf-8')
           PY
 
