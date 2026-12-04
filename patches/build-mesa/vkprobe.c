@@ -13,6 +13,7 @@
 #include <strings.h>
 #include <vulkan/vulkan.h>
 
+#define QUALCOMM_VENDOR_ID 0x5143
 
 /* The few EGL/GL names the --gl probe needs, so no EGL or GLES headers are required. */
 typedef void *EGLDisplay, *EGLConfig, *EGLContext, *EGLSurface;
@@ -148,7 +149,9 @@ int main(int argc, char **argv)
          VkPhysicalDeviceProperties props;
          properties(devices[i], &props);
          fprintf(stderr, "vkprobe: device %u: %s\n", i, props.deviceName);
-         if (strncmp(props.deviceName, "Turnip", 6) == 0) {
+         /* By vendor, not name: Turnip calls older GPUs "Turnip Adreno (TM) 750" but newer
+          * ones just "Adreno (TM) 830". The caller loads only Turnip's ICD. */
+         if (props.vendorID == QUALCOMM_VENDOR_ID) {
             puts(props.deviceName);
             found = 1;
          }
